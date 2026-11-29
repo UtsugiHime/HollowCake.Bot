@@ -8,7 +8,7 @@ public static class CustomId
     /// <summary>The maximum length of a complete identifier, including separators, in UTF-16 code units.</summary>
     public const int MaxLength = 100;
     /// <summary>The reserved character used to separate the action and arguments.</summary>
-    public const char Separator = ':';
+    private const char Separator = ':';
 
     /// <summary>Joins an action and its arguments using <see cref="Separator"/>.</summary>
     /// <param name="action">The first segment of the identifier.</param>
