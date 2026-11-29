@@ -11,6 +11,7 @@
         <Copyright>Copyright © 2026 UtsugiHime (Hollow Cake)</Copyright>
 
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageProjectUrl>https://github.com/UtsugiHime/HollowCake.Bot</PackageProjectUrl>
         <RepositoryUrl>https://github.com/UtsugiHime/HollowCake.Bot</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
@@ -18,4 +19,11 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <IsPackable>true</IsPackable>
     </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory)README.md"
+              Pack="true"
+              PackagePath="\" />
+    </ItemGroup>
+    
 </Project>
