@@ -1,6 +1,7 @@
 ﻿using HollowCake.Bot.NetCord.Exceptions;
 using HollowCake.Bot.NetCord.Responses;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using NetCord;
 using NetCord.Hosting.Services.ComponentInteractions;
 using NetCord.Services.ComponentInteractions;
@@ -13,24 +14,39 @@ public static class ServiceCollectionExtensions
     {
         public IServiceCollection AddHollowCakeErrorHandling(Action<InteractionErrorOptions>? config = null)
         {
-            var options = new InteractionErrorOptions();
-            config?.Invoke(options);
+            services.AddHollowCakeResponses();
+
+            if (config is null)
+            {
+                services.TryAddSingleton<InteractionErrorOptions>();
+            }
+            else
+            {
+                var options = new InteractionErrorOptions();
+                config(options);
+                services.Replace(ServiceDescriptor.Singleton(options));
+            }
             
-            services.AddSingleton(options);
-            services.AddSingleton<InteractionErrorHandler>();
-            services.AddSingleton(typeof(ComponentInteractionErrorHandler<>));
-            
+            services.TryAddSingleton<InteractionErrorHandler>();
+            services.TryAddSingleton(typeof(ComponentInteractionErrorHandler<>));
             return services;
         }
         
         public IServiceCollection AddHollowCakeResponses(Action<ResponseOptions>? config = null)
         {
-            var options = new ResponseOptions();
-            config?.Invoke(options);
+            if (config is null)
+            {
+                services.TryAddSingleton<ResponseOptions>();
+            }
+            else
+            {
+                var options = new ResponseOptions();
+                config(options);
+                services.Replace(ServiceDescriptor.Singleton(options));
+            }
             
-            services.AddSingleton(options);
-            services.AddSingleton<EmbedFactory>();
-            
+            services.TryAddSingleton<EmbedFactory>();
+            services.TryAddSingleton<ResponseService>();
             return services;
         }
 
