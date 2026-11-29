@@ -3,6 +3,7 @@ using HollowCake.Bot.NetCord.Responses;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using NetCord;
+using NetCord.Hosting.Services.ApplicationCommands;
 using NetCord.Hosting.Services.ComponentInteractions;
 using NetCord.Services.ComponentInteractions;
 
@@ -12,6 +13,16 @@ public static class ServiceCollectionExtensions
 {
     extension(IServiceCollection services)
     {
+        public IServiceCollection AddHollowCakeApplicationCommands()
+        {
+            services.AddHollowCakeErrorHandling();
+
+            return services.AddApplicationCommands((options, provider) =>
+            {
+                options.ResultHandler = provider.GetRequiredService<InteractionErrorHandler>();
+            });
+        }
+        
         public IServiceCollection AddHollowCakeErrorHandling(Action<InteractionErrorOptions>? config = null)
         {
             services.AddHollowCakeResponses();
@@ -54,6 +65,8 @@ public static class ServiceCollectionExtensions
             where TInteraction : ComponentInteraction 
             where TContext : IComponentInteractionContext
         {
+            services.AddHollowCakeErrorHandling();
+            
             return services.AddComponentInteractions<TInteraction, TContext>(
                 (options, provider) =>
                 {
