@@ -1,9 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
+        <PackageId>HollowCake.Bot.Core</PackageId>
+        <Title>Hollow Cake Bot Core</Title>
+        <Description>Framework-independent utilities for bot development, including structured exceptions, enum metadata, and color conversion.</Description>
+        <PackageTags>hollowcake;bot;dotnet;exceptions;enums;colors;utilities</PackageTags>
     </PropertyGroup>
 
 </Project>

@@ -1,18 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
+        <PackageId>HollowCake.Bot.NetCord</PackageId>
+        <Title>Hollow Cake NetCord Wrapper</Title>
+        <Description>A lightweight wrapper around NetCord for Discord bot development, providing centralized error handling, interaction response management, strongly typed modal readers, and reusable component factories.</Description>
+        <PackageTags>hollowcake;discord;discord-bot;netcord;dotnet;wrapper;interactions;utilities</PackageTags>
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\HollowCake.Bot.Core\HollowCake.Bot.Core.csproj" />
+        <ProjectReference Include="..\HollowCake.Bot.Core\HollowCake.Bot.Core.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="NetCord.Hosting.Services" Version="1.0.0-beta.30" />
-      <PackageReference Include="NetCord.Services" Version="1.0.0-beta.30" />
+        <PackageReference Include="NetCord.Hosting.Services" Version="1.0.0-beta.30"/>
+        <PackageReference Include="NetCord.Services" Version="1.0.0-beta.30"/>
     </ItemGroup>
 
 </Project>

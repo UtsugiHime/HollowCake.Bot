@@ -9,11 +9,11 @@ internal sealed class InteractionResponseStateTracker
 
     private readonly ConditionalWeakTable<Interaction, Entry> _states = new();
 
-    public InteractionResponseState GetState(Interaction interaction)
+    internal InteractionResponseState GetState(Interaction interaction)
         => _states.TryGetValue(interaction, out var entry)
             ? entry.State
             : InteractionResponseState.Unknown;
     
-    public void SetState(Interaction interaction, InteractionResponseState state)
+    internal void SetState(Interaction interaction, InteractionResponseState state)
         => _states.AddOrUpdate(interaction, new Entry(state));
 }

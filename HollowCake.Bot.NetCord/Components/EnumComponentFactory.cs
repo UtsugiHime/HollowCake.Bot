@@ -3,8 +3,26 @@ using NetCord.Rest;
 
 namespace HollowCake.Bot.NetCord.Components;
 
+/// <summary>Creates Discord selection components from named enum members.</summary>
+/// <remarks>
+/// Each option submits the declared member name and uses the display name and optional description
+/// from <see cref="EnumMetadata"/>. The included members must have distinct underlying values
+/// and nonblank labels. Labels, declared names, and descriptions are limited to 100 characters each.
+/// </remarks>
 public static class EnumComponentFactory
 {
+    /// <summary>Creates a string menu with one option for each included enum member.</summary>
+    /// <typeparam name="TEnum">The enum that supplies the options.</typeparam>
+    /// <param name="customId">The identifier returned with the component interaction.</param>
+    /// <param name="selected">The values to mark as selected among the included options, or <see langword="null"/> for no defaults.</param>
+    /// <param name="filter">A predicate that includes matching members, or <see langword="null"/> to include all members.</param>
+    /// <returns>The string menu properties with 1 to 25 options.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="customId"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException"><paramref name="customId"/> is blank or longer than 100 characters.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The filtered option count is outside the range of 1 to 25, two included members have the same value,
+    /// or an option's label, name, or description violates the text limits of <see cref="EnumComponentFactory"/>.
+    /// </exception>
     public static StringMenuProperties CreateStringMenu<TEnum>(
         string customId,
         IEnumerable<TEnum>? selected = null,
@@ -24,6 +42,18 @@ public static class EnumComponentFactory
         return new StringMenuProperties(customId, options);
     }
 
+    /// <summary>Creates a radio group with one option for each included enum member.</summary>
+    /// <typeparam name="TEnum">The enum that supplies the options.</typeparam>
+    /// <param name="customId">The identifier returned with the component interaction.</param>
+    /// <param name="selected">The value to mark as selected among the included options, or <see langword="null"/> for no defaults.</param>
+    /// <param name="filter">A predicate that includes matching members, or <see langword="null"/> to include all members.</param>
+    /// <returns>The radio group properties with 2 to 10 options.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="customId"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException"><paramref name="customId"/> is blank or longer than 100 characters.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The filtered option count is outside the range of 2 to 10, two included members have the same value,
+    /// or an option's label, name, or description violates the text limits of <see cref="EnumComponentFactory"/>.
+    /// </exception>
     public static RadioGroupProperties CreateRadioGroup<TEnum>(
         string customId,
         TEnum? selected = null,
@@ -41,6 +71,18 @@ public static class EnumComponentFactory
         return new RadioGroupProperties(customId, options);
     }
 
+    /// <summary>Creates a checkbox group with one option for each included enum member.</summary>
+    /// <typeparam name="TEnum">The enum that supplies the options.</typeparam>
+    /// <param name="customId">The identifier returned with the component interaction.</param>
+    /// <param name="selected">The values to mark as selected among the included options, or <see langword="null"/> for no defaults.</param>
+    /// <param name="filter">A predicate that includes matching members, or <see langword="null"/> to include all members.</param>
+    /// <returns>The checkbox group properties with 1 to 10 options.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="customId"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException"><paramref name="customId"/> is blank or longer than 100 characters.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The filtered option count is outside the range of 1 to 10, two included members have the same value,
+    /// or an option's label, name, or description violates the text limits of <see cref="EnumComponentFactory"/>.
+    /// </exception>
     public static CheckboxGroupProperties CreateCheckboxGroup<TEnum>(
         string customId,
         IEnumerable<TEnum>? selected = null,
